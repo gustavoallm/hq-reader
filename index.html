@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universo Marvel em 8 páginas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0b0b10;overflow:hidden;font-family:'Comic Neue','Comic Sans MS',sans-serif}
+body{display:flex;align-items:center;justify-content:center;gap:3vh}
+#stage{position:relative;height:91vh;margin-top:3.5vh;aspect-ratio:2/3;max-width:96vw;perspective:2000px}
+.page{position:absolute;inset:0;background:#f4ecd8;border:6px solid #111;box-shadow:0 20px 80px #000c;padding:1.6%;display:grid;gap:1.4%;opacity:0;pointer-events:none;transform:rotateY(-70deg) translateX(30%);transform-origin:left center;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.page.on{opacity:1;pointer-events:auto;transform:none}
+.page.off{opacity:0;transform:rotateY(70deg) translateX(-30%);transform-origin:right center}
+.page::before{content:attr(data-n);position:absolute;bottom:.4%;right:2%;font:1.4vh 'Bangers',Impact;color:#111;z-index:5}
+.panel{position:relative;overflow:hidden;border:.45vh solid #111;background:var(--c);opacity:0;transform:scale(.85) rotate(-1.5deg);transition:opacity .45s,transform .55s cubic-bezier(.3,1.6,.5,1)}
+.panel.on{opacity:1;transform:none}
+.panel::after{content:"";position:absolute;inset:0;background:radial-gradient(#0003 22%,transparent 24%) 0 0/.6vh .6vh;mix-blend-mode:multiply;pointer-events:none;z-index:3}
+.tint{position:absolute;inset:0;background:var(--c);mix-blend-mode:color;opacity:.45;z-index:2;pointer-events:none}
+.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 20%)}
+.panel.on .art{animation:kb 14s ease-out forwards}
+@keyframes kb{from{transform:scale(1.15) translate(var(--dx,0),var(--dy,0))}to{transform:scale(1)}}
+.fig{position:absolute;bottom:0;height:100%;object-fit:cover;border:.35vh solid #111;box-shadow:0 0 0 .3vh #fff}
+.cap{position:absolute;z-index:6;background:#ffe14d;border:.3vh solid #111;padding:.5vh .9vh;font-size:1.55vh;line-height:1.2;max-width:88%;box-shadow:.35vh .35vh 0 #111;opacity:0;transform:translateY(-1vh);transition:all .4s .5s}
+.cap.top{top:3%;left:3%}.cap.bot{bottom:3%;right:3%}.cap.botl{bottom:3%;left:3%}.cap.topr{top:3%;right:3%}
+.panel.on .cap{opacity:1;transform:none}
+.bal{position:absolute;z-index:6;background:#fff;border:.3vh solid #111;border-radius:50%/45%;padding:1.1vh 1.6vh;font-size:1.65vh;text-align:center;max-width:55%;opacity:0;transform:scale(.4);transition:all .35s cubic-bezier(.3,1.8,.5,1) 1.1s}
+.bal::after{content:"";position:absolute;bottom:-1.3vh;left:var(--tl,30%);border:.8vh solid transparent;border-top:1.4vh solid #111}
+.panel.on .bal{opacity:1;transform:none}
+.bal.d2{transition-delay:2s}
+.sfx{position:absolute;z-index:5;font:6vh 'Bangers',Impact;color:#ffe14d;-webkit-text-stroke:.35vh #111;paint-order:stroke;letter-spacing:.3vh;transform:rotate(-12deg) scale(0);transition:transform .4s cubic-bezier(.3,2,.5,1) .3s;text-shadow:.5vh .5vh 0 #c0141c}
+.panel.on .sfx{transform:rotate(-12deg) scale(1)}
+.panel.on .sfx.shake{animation:shake .25s 3 .7s}
+@keyframes shake{50%{translate:.6vh -.4vh}}
+.title{font-family:'Bangers',Impact;letter-spacing:.2vh}
+.foot{position:absolute;z-index:7;left:50%;bottom:3%;transform:translateX(-50%);font:3.6vh 'Bangers',Impact;color:#fff;-webkit-text-stroke:.25vh #111;paint-order:stroke;white-space:nowrap;opacity:0;transition:opacity 1.5s 2.5s}
+.panel.on .foot{opacity:1}
+.earth{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bff 0 4%,transparent 5%),radial-gradient(circle at 60% 55%,#3c8 0 18%,transparent 19%),radial-gradient(circle at 30% 65%,#3a6 0 12%,transparent 13%),radial-gradient(circle at 40% 35%,#4af,#148 70%,#012);box-shadow:inset -2vh -1.5vh 3vh #000a,0 0 3vh var(--g,#4af8);filter:hue-rotate(var(--h,0deg))}
+.panel.on .earth.l{animation:toR 6s ease-in forwards}.panel.on .earth.r{animation:toL 6s ease-in forwards}
+@keyframes toR{to{translate:15% 4%}}@keyframes toL{to{translate:-15% -4%}}
+.stars{position:absolute;inset:0;background:radial-gradient(#fff 1px,transparent 1.5px) 0 0/3.1vh 2.7vh,radial-gradient(#fff8 1px,transparent 1.5px) 1.2vh 1.6vh/4.3vh 3.9vh,var(--bg,#05030c)}
+.rays{position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg,#fff6 0 3deg,transparent 3deg 12deg);animation:spin 40s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.split{position:absolute;inset:0;display:flex}
+.split>div{flex:1;position:relative;overflow:hidden}
+.dust .art,.dust .fig{transition:opacity 2.5s 1.2s,filter 2.5s 1.2s}
+.panel.on.dust .vanish{opacity:0;filter:blur(.6vh) sepia(1)}
+.p{position:absolute;width:.5vh;height:.5vh;background:#a87b4f;border-radius:50%;opacity:0}
+.panel.on .p{animation:fly 2.6s ease-out forwards}
+@keyframes fly{0%{opacity:0}10%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y))}}
+svg.ov{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.flash{animation:fl 2.2s infinite}
+@keyframes fl{0%,100%{opacity:0}4%,10%{opacity:1}7%{opacity:.2}}
+.draw path,.draw line,.draw polyline{stroke-dasharray:600;stroke-dashoffset:600}
+.panel.on .draw path,.panel.on .draw line,.panel.on .draw polyline{animation:dr 2.5s ease-out forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.glow{position:absolute;border-radius:50%;filter:blur(1vh)}
+.gem{animation:gp 2.4s ease-in-out infinite alternate}
+@keyframes gp{from{opacity:.7;transform:scale(.9)}to{opacity:1;transform:scale(1.15)}}
+.white{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#fff 0 20%,#fff0 70%);z-index:2;mix-blend-mode:screen;opacity:0}
+.panel.on .white{animation:wh 4s ease-in-out forwards}
+@keyframes wh{50%{opacity:1}100%{opacity:.75}}
+.film{display:block;margin-top:.5vh;padding:.25vh .7vh;background:#111;color:#ffe14d;font:1.25vh/1.3 system-ui,sans-serif;font-weight:700;letter-spacing:.02vh;border-radius:.3vh}
+.film.solo{position:absolute;z-index:6;margin:0;opacity:0;transition:opacity .4s .6s;box-shadow:.3vh .3vh 0 #ffe14d}
+.panel.on .film.solo{opacity:1}
+.page[data-era]::after{content:attr(data-era);position:absolute;top:-3.4vh;left:50%;transform:translateX(-50%);background:#c0141c;color:#fff;font:2vh 'Bangers',Impact;letter-spacing:.25vh;padding:.4vh 1.6vh .2vh;border:.3vh solid #111;border-bottom:none;border-radius:.8vh .8vh 0 0;white-space:nowrap}
+.guide{grid-template:1fr/1fr;background:#111}
+.guide .panel{background:#16161d;padding:4% 6%;color:#eee}
+.guide h2{font:3.6vh 'Bangers',Impact;color:#ffe14d;letter-spacing:.3vh;-webkit-text-stroke:.15vh #111;margin-bottom:.4vh}
+.guide p.sub{font-size:1.5vh;color:#aaa;margin-bottom:1vh}
+.guide ol{list-style:none;counter-reset:f;columns:1}
+.guide li{counter-increment:f;display:grid;grid-template-columns:3.4vh 6.5vh 1fr;align-items:baseline;gap:.6vh;padding:.35vh 0;border-bottom:1px dashed #333;font-size:1.5vh;opacity:0;transform:translateX(-2vh);transition:all .4s}
+.guide .panel.on li{opacity:1;transform:none}
+.guide li::before{content:counter(f);font:2vh 'Bangers',Impact;color:#c0141c}
+.guide li b{color:#ffe14d;font-family:'Bangers',Impact;font-size:2vh;font-weight:400;letter-spacing:.1vh}
+.guide li small{display:block;color:#999;font-size:1.25vh}
+.guide li.next{background:#2a0b0e;border:1px solid #c0141c;padding:.8vh .6vh}
+#side{height:91vh;margin-top:3.5vh;width:min(calc(96vw - 61vh - 6vh),80vh);background:#16161d;border:6px solid #111;box-shadow:0 20px 80px #000c;padding:3vh 3.2vh;color:#e8e8ee;display:flex;flex-direction:column;gap:1.4vh;overflow:hidden;position:relative}
+#side::before{content:"";position:absolute;inset:0;background:radial-gradient(#ffffff08 22%,transparent 24%) 0 0/.6vh .6vh;pointer-events:none}
+#side h1{font:4.2vh 'Bangers',Impact;letter-spacing:.25vh;color:#ffe14d;-webkit-text-stroke:.12vh #111;line-height:1}
+#side .intro{font-size:1.95vh;line-height:1.4;color:#cfcfd8;font-style:italic;border-left:.5vh solid #c0141c;padding-left:1.4vh}
+#side .it{display:grid;grid-template-columns:4.2vh 1fr;gap:1.2vh;font-size:1.85vh;line-height:1.42;padding:1.2vh 1.3vh;border-radius:.8vh;background:#1f1f29;opacity:0;transform:translateX(3vh);transition:all .5s;max-height:0;overflow:hidden;padding-top:0;padding-bottom:0}
+#side .it.on{opacity:.55;transform:none;max-height:40vh;padding-top:1.2vh;padding-bottom:1.2vh}
+#side .it.cur{opacity:1;background:#2a1418;box-shadow:inset .5vh 0 0 #c0141c}
+#side .it b{font:2.3vh 'Bangers',Impact;color:#c0141c;background:#ffe14d;border:.25vh solid #111;border-radius:50%;width:4vh;height:4vh;display:flex;align-items:center;justify-content:center}
+#side .extra{margin-top:auto;background:#ffe14d;color:#111;border:.3vh solid #111;box-shadow:.4vh .4vh 0 #c0141c;padding:1.2vh 1.5vh;font-size:1.8vh;line-height:1.4;opacity:0;transition:opacity .6s .4s}
+#side .extra.on{opacity:1}
+#side .extra::before{content:"💡 ";}
+body.video #hud{display:none}
+#hud{position:fixed;bottom:1.5vh;left:50%;transform:translateX(-50%);display:flex;gap:1vh;align-items:center;color:#aaa;font:1.4vh system-ui;z-index:20;opacity:.35;transition:opacity .3s}
+#hud:hover{opacity:1}
+#hud button{background:#222;color:#eee;border:1px solid #444;border-radius:.6vh;padding:.5vh 1.1vh;cursor:pointer;font:inherit}
+.cover-t{position:absolute;z-index:6;left:0;right:0;text-align:center;font-family:'Bangers',Impact;color:#fff;-webkit-text-stroke:.35vh #111;paint-order:stroke}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<section class="page" data-n="" style="grid-template:1fr/1fr;--c:#c0141c">
+  <div class="panel" style="--c:#c0141c">
+    <div class="rays"></div>
+    <div style="position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:.5vh;padding:24% 3% 16%;opacity:.95">
+      <img class="art" style="position:static;min-height:0;border:.3vh solid #111" src="img/homem-de-ferro.png"><img class="art" style="position:static;min-height:0;border:.3vh solid #111" src="img/capitao-america.png"><img class="art" style="position:static;min-height:0;border:.3vh solid #111" src="img/thor.png"><img class="art" style="position:static;min-height:0;border:.3vh solid #111" src="img/hulk.png">
+      <img class="art" style="position:static;min-height:0;border:.3vh solid #111" src="img/viuva-negra.jpg"><img class="art" style="position:static;min-height:0;border:.3vh solid #111" src="img/gaviao-arqueiro.png"><img class="art" style="position:static;min-height:0;border:.3vh solid #111" src="img/loki.png"><img class="art" style="position:static;min-height:0;border:.3vh solid #111" src="img/thanos.png">
+      <img class="art" style="position:static;min-height:0;border:.3vh solid #111" src="img/homem-aranha.png"><img class="art" style="position:static;min-height:0;border:.3vh solid #111" src="img/sam-wilson.jpg"><img class="art" style="position:static;min-height:0;border:.3vh solid #111" src="img/senhor-fantastico.png"><img class="art" style="position:static;min-height:0;border:.3vh solid #111" src="img/coisa.png">
+      <img class="art" style="position:static;min-height:0;border:.3vh solid #111" src="img/magneto.jpg"><img class="art" style="position:static;min-height:0;border:.3vh solid #111" src="img/ciclope.png"><img class="art" style="position:static;min-height:0;border:.3vh solid #111" src="img/professor-x.png"><img class="art" style="position:static;min-height:0;border:.3vh solid #111" src="img/doutor-destino.png">
+    </div>
+    <div class="cover-t" style="top:4%;font-size:8vh;line-height:.95">UNIVERSO<br>MARVEL</div>
+    <div class="cover-t" style="bottom:7%;font-size:3vh">Tudo o que você precisa saber, em 8 páginas</div>
+    <div class="cover-t" style="bottom:3%;font-size:1.8vh;-webkit-text-stroke:.2vh #111">aperte → ou espaço</div>
+  </div>
+</section>
+
+<section class="page" data-n="1" data-era="2008 · O COMEÇO" style="grid-template:'a b' 1fr 'c c' 1.6fr/1fr 1fr">
+  <div class="panel" style="grid-area:a;--c:#2a1206">
+    <img class="art" src="img/homem-de-ferro.png" style="filter:brightness(.45) sepia(.8) contrast(1.3);--pos:50% 30%">
+    <div class="glow" style="width:30%;height:20%;left:40%;top:55%;background:#ff9a2e;animation:fl 1.2s infinite"></div>
+    <div class="sfx shake" style="top:38%;left:6%;font-size:4.5vh">CLANG!</div>
+    <div class="cap top">Tony Stark: gênio, bilionário, fabricante de armas.<span class="film">🎬 Homem de Ferro · 2008</span></div>
+  </div>
+  <div class="panel" style="grid-area:b;--c:#ff6a00">
+    <img class="art" src="img/homem-de-ferro.png" style="--pos:50% 45%">
+    <div class="tint"></div>
+    <div style="position:absolute;inset:0;z-index:2;background:radial-gradient(ellipse at 50% 110%,#ffd000 0,#ff4800 35%,transparent 70%);mix-blend-mode:screen"></div>
+    <div class="sfx shake" style="top:8%;right:4%;font-size:5vh">KRA-BOOM!</div>
+    <div class="cap bot">Sequestrado, construiu uma saída.<span class="film">🎬 Homem de Ferro · 2008</span></div>
+  </div>
+  <div class="panel" style="grid-area:c;--c:#ff8a1e;background:linear-gradient(#ff6a00,#ffc46b)">
+    <div class="rays" style="opacity:.5"></div>
+    <img class="art" src="img/homem-de-ferro.png" style="width:62%;left:19%;height:82%;object-fit:contain;--dy:30%;filter:drop-shadow(0 0 2vh #fff8)">
+    <svg class="ov city" viewBox="0 0 100 40" preserveAspectRatio="none" style="top:auto;height:30%;bottom:0"></svg>
+    <div class="cap top">Nasce o Homem de Ferro.<span class="film">🎬 Homem de Ferro · 2008 · o 1º filme do universo</span></div>
+  </div>
+</section>
+
+<section class="page" data-n="2" data-era="2008–2012 · FASE 1" style="grid-template:'a b c' 1fr 'd d d' 1.4fr/1fr 1fr 1fr">
+  <div class="panel" style="grid-area:a;--c:#7ec8ff">
+    <img class="art" src="img/capitao-america.png" style="filter:saturate(.4) brightness(1.1)">
+    <div style="position:absolute;inset:0;z-index:2;background:linear-gradient(160deg,#dff6ffcc,#7ec8ff66 40%,#bfefffaa),repeating-linear-gradient(60deg,#fff4 0 .3vh,transparent .3vh 2vh)"></div>
+    <div class="cap top">Steve Rogers: soldado de 1945, congelado por décadas.<span class="film">🎬 Capitão América: O Primeiro Vingador · 2011</span></div>
+  </div>
+  <div class="panel" style="grid-area:b;--c:#1b2b6b">
+    <img class="art" src="img/thor.png" style="--pos:50% 25%">
+    <svg class="ov" viewBox="0 0 100 150"><polyline class="flash" points="70,0 55,40 68,42 45,90 60,92 35,150" fill="none" stroke="#e8f4ff" stroke-width="2.5" style="filter:drop-shadow(0 0 3px #8cf)"/><polyline class="flash" style="animation-delay:.7s" points="20,0 30,30 22,32 35,70" fill="none" stroke="#e8f4ff" stroke-width="1.6"/></svg>
+    <div class="cap bot">Thor: deus do trovão.<span class="film">🎬 Thor · 2011</span></div>
+  </div>
+  <div class="panel" style="grid-area:c;--c:#1c7a2d">
+    <img class="art" src="img/hulk.png" style="--pos:50% 30%">
+    <div class="sfx shake" style="bottom:22%;left:4%;font-size:4vh;color:#7cff5a">GRRR!</div>
+    <div class="cap top">Hulk: cientista. Não o irrite.<span class="film">🎬 O Incrível Hulk · 2008</span></div>
+  </div>
+  <div class="panel" style="grid-area:d;--c:#0b2d6b">
+    <div class="stars" style="--bg:linear-gradient(#0b2d6b,#2c5bc0)"></div>
+    <div class="glow" style="width:30%;height:22%;left:35%;top:2%;background:#8ef;animation:fl 3s infinite"></div>
+    <svg class="ov city" viewBox="0 0 100 40" preserveAspectRatio="none" style="top:auto;height:28%;bottom:0;opacity:.9"></svg>
+    <div class="ring" data-imgs="homem-de-ferro.png,capitao-america.png,thor.png,hulk.png,viuva-negra.jpg,gaviao-arqueiro.png" style="position:absolute;inset:0;z-index:2"></div>
+    <img class="fig" src="img/loki.png" style="width:20%;height:28%;left:40%;top:34%;border-radius:50%;object-position:50% 75%;box-shadow:0 0 0 .3vh #fff,0 0 3vh #2f8">
+    <div class="cap botl" style="max-width:32%">Loki invade a Terra. Surgem os Vingadores.<span class="film">🎬 Os Vingadores · 2012</span></div>
+  </div>
+</section>
+
+<section class="page" data-n="3" data-era="2015–2016 · FASE 2 E 3" style="grid-template:'a' 1fr 'b' 1fr 'c' 1.4fr/1fr">
+  <div class="panel" style="grid-area:a;--c:#5a0d0d;background:linear-gradient(#3a0606,#8a1d14)">
+    <svg class="ov" viewBox="0 0 100 50" preserveAspectRatio="none" style="z-index:4;top:auto;height:35%;bottom:0"><path d="M0 50 L0 30 L8 28 L10 18 L16 20 L18 34 L26 30 L28 12 L33 14 L35 26 L44 31 L47 20 L52 22 L55 35 L63 27 L66 15 L70 16 L71 29 L80 32 L83 22 L90 25 L92 33 L100 30 L100 50Z" fill="#1a0303"/></svg>
+    <img class="fig" src="img/capitao-america.png" style="width:18%;height:62%;left:16%;bottom:6%;filter:grayscale(.6) brightness(.7);border-width:.25vh;z-index:3">
+    <img class="fig" src="img/homem-de-ferro.png" style="width:18%;height:62%;left:41%;bottom:6%;filter:grayscale(.6) brightness(.7);border-width:.25vh;z-index:3">
+    <img class="fig" src="img/thor.png" style="width:18%;height:62%;left:66%;bottom:6%;filter:grayscale(.6) brightness(.7);border-width:.25vh;z-index:3">
+    <div class="tint"></div>
+    <div class="cap top">Cada vitória deixava destroços.<span class="film">🎬 Vingadores: Era de Ultron · 2015</span></div>
+  </div>
+  <div class="panel" style="grid-area:b;--c:#c0141c">
+    <div class="split">
+      <div style="clip-path:polygon(0 0,100% 0,88% 100%,0 100%)"><img class="art" src="img/homem-de-ferro.png" style="--pos:50% 22%;--dx:-6%"></div>
+      <div style="clip-path:polygon(12% 0,100% 0,100% 100%,0 100%);margin-left:-6%"><img class="art" src="img/capitao-america.png" style="--pos:50% 12%;--dx:6%"></div>
+    </div>
+    <div class="tint" style="opacity:.25"></div>
+    <span class="film solo" style="bottom:3%;left:3%">🎬 Capitão América: Guerra Civil · 2016</span><div class="bal" style="top:6%;left:4%;--tl:60%">Precisamos de limites.</div>
+    <div class="bal d2" style="bottom:12%;right:4%;--tl:20%">Precisamos de liberdade.</div>
+  </div>
+  <div class="panel" style="grid-area:c;--c:#a10f12;background:#c0141c">
+    <div class="rays" style="opacity:.6"></div>
+    <div class="charge l" style="position:absolute;inset:0 52% 0 0;z-index:2" data-imgs="homem-de-ferro.png,viuva-negra.jpg,homem-aranha.png"></div>
+    <div class="charge r" style="position:absolute;inset:0 0 0 52%;z-index:2" data-imgs="capitao-america.png,falcao.png,bucky.jpg"></div>
+    <div class="sfx" style="top:36%;left:38%;font-size:9vh">VS</div>
+    <div class="cap bot">A equipe se parte. No pior momento possível.<span class="film">🎬 Capitão América: Guerra Civil · 2016</span></div>
+  </div>
+</section>
+
+<section class="page" data-n="4" data-era="2018 · O GRANDE VILÃO" style="grid-template:'a b' 1fr 'c c' .7fr 'd d' 1.5fr/1fr 1fr">
+  <div class="panel" style="grid-area:a;--c:#1a0633">
+    <div class="stars"></div>
+    <div class="gems" style="position:absolute;inset:0;z-index:2"></div>
+    <div class="cap bot">Seis Joias do Infinito. Juntas, controlam tudo.<span class="film">🎬 aparecem aos poucos, de 2011 a 2018</span></div>
+  </div>
+  <div class="panel" style="grid-area:b;--c:#5b2a86">
+    <img class="art" src="img/thanos.png" style="--pos:50% 18%">
+    <div class="tint" style="opacity:.3"></div>
+    <span class="film solo" style="top:3%;left:3%">🎬 Vingadores: Guerra Infinita · 2018</span><div class="bal" style="bottom:6%;left:4%;max-width:85%;font-size:1.45vh;--tl:70%;border-radius:2vh">Metade da vida. Para salvar o resto.</div>
+  </div>
+  <div class="panel" style="grid-area:c;--c:#2b0b4a;background:#2b0b4a">
+    <img class="art" src="img/thanos.png" style="--pos:20% 5%;transform:scale(1.8);transform-origin:15% 5%;animation:none!important;filter:contrast(1.2) saturate(1.3)">
+    <div style="position:absolute;inset:0;z-index:2;background:radial-gradient(circle at 55% 50%,#fff8,transparent 30%)" class="flash"></div>
+    <span class="film solo" style="bottom:4%;left:3%">🎬 Guerra Infinita · 2018</span><div class="sfx" style="right:8%;top:16%;font-size:7vh;color:#d9b3ff;text-shadow:.5vh .5vh 0 #4a1a7a">SNAP</div>
+  </div>
+  <div class="panel dust" style="grid-area:d;--c:#3d1666;background:linear-gradient(#24073f,#6b2f9c)">
+    <img class="fig vanish" src="img/homem-aranha.png" style="width:22%;height:55%;left:3%;top:6%">
+    <img class="fig vanish" src="img/falcao.png" style="width:20%;height:50%;right:4%;top:4%;transition-delay:1.8s">
+    <img class="fig vanish" src="img/bucky.jpg" style="width:18%;height:42%;left:27%;top:12%;transition-delay:2.3s">
+        <img class="fig" src="img/capitao-america.png" style="width:26%;height:62%;left:37%;bottom:0;filter:grayscale(.5) brightness(.8);object-position:50% 20%">
+    <div class="particles"></div>
+    <div class="cap bot">Metade de todos os seres vivos desaparece.<span class="film">🎬 Vingadores: Guerra Infinita · 2018</span></div>
+  </div>
+</section>
+
+<section class="page" data-n="5" data-era="2019 · O FIM DE UMA ERA" style="grid-template:'a b' 1fr 'c c' 1.4fr 'd d' 1fr/1fr 1fr">
+  <div class="panel" style="grid-area:a;--c:#2a2008;background:radial-gradient(circle at 50% 70%,#5a4310,#120d02)">
+    <div style="position:absolute;left:10%;right:10%;bottom:12%;height:18%;border-radius:50%;border:.6vh solid #ffd24a;box-shadow:0 0 2vh #ffd24a,inset 0 0 2vh #ffd24a;z-index:2"></div>
+    <div style="position:absolute;left:24%;right:24%;bottom:15%;height:70%;background:linear-gradient(#ffd24a00,#ffd24a88);z-index:1" class="flash"></div>
+    <img class="fig" src="img/homem-de-ferro.png" style="width:20%;height:40%;left:18%;bottom:24%;border-radius:1vh">
+    <img class="fig" src="img/capitao-america.png" style="width:20%;height:40%;left:40%;bottom:26%;border-radius:1vh">
+    <img class="fig" src="img/hulk.png" style="width:20%;height:40%;left:62%;bottom:24%;border-radius:1vh">
+    <div class="cap top">Cinco anos depois, voltam no tempo pelas Joias.<span class="film">🎬 Vingadores: Ultimato · 2019</span></div>
+  </div>
+  <div class="panel" style="grid-area:b;--c:#7a4b00;background:#1c1405">
+    <div class="portals" data-imgs="homem-aranha.png,falcao.png,thor.png,viuva-negra.jpg,senhor-fantastico.png,bucky.jpg" style="position:absolute;inset:0;z-index:2"></div>
+    <div class="cap bot">Todos voltam.<span class="film">🎬 Vingadores: Ultimato · 2019</span></div>
+  </div>
+  <div class="panel" style="grid-area:c;--c:#e8b923;background:#2a1b00">
+    <img class="art" src="img/homem-de-ferro.png" style="--pos:50% 20%">
+    <div class="white"></div>
+    <div class="gems mini" style="position:absolute;left:58%;top:30%;width:22%;height:16%;z-index:3"></div>
+    <div class="cap top" style="font-size:1.8vh">Tony derrota Thanos. E morre.<span class="film">🎬 Vingadores: Ultimato · 2019</span></div>
+  </div>
+  <div class="panel" style="grid-area:d;--c:#c9971c">
+    <div class="split">
+      <div><img class="art" src="img/capitao-america.png" style="filter:grayscale(1) sepia(.5) brightness(.9);--pos:50% 10%"></div>
+      <div style="flex:.6;background:#e8c24a"><img class="art" src="img/escudo.jpg" style="object-fit:contain;padding:12%"></div>
+      <div><img class="art" src="img/sam-wilson.jpg" style="--pos:50% 45%"></div>
+    </div>
+    <div class="cap bot" style="font-size:1.4vh">Steve se aposenta. Sam é o novo Capitão América.<span class="film">🎬 Ultimato · 2019 → série Falcão e o Soldado Invernal · 2021</span></div>
+  </div>
+</section>
+
+<section class="page" data-n="6" data-era="2021–2023 · FASE 4 E 5" style="grid-template:'a a' .6fr 'b c' 1.1fr 'd d' 1.3fr/1.2fr 1fr">
+  <div class="panel" style="grid-area:a;--c:#04210f;background:#021208">
+    <svg class="ov draw" viewBox="0 0 200 50" preserveAspectRatio="none" id="branches"></svg>
+    <div class="cap top">Existem infinitos universos.<span class="film">🎬 série Loki · 2021</span></div>
+  </div>
+  <div class="panel" style="grid-area:b;--c:#0d4d22;background:#0d4d22">
+    <div class="split" style="gap:.4vh">
+      <div><img class="art" src="img/homem-aranha.png"></div>
+      <div><img class="art" src="img/homem-aranha.png" style="filter:hue-rotate(200deg) saturate(1.3);transform:scaleX(-1)!important;animation:none!important"></div>
+      <div><img class="art" src="img/homem-aranha.png" style="filter:grayscale(1) contrast(1.4) brightness(.8)"></div>
+    </div>
+    <div class="cap bot">Cada um com seus próprios heróis.<span class="film">🎬 Homem-Aranha: Sem Volta para Casa · 2021</span></div>
+  </div>
+  <div class="panel" style="grid-area:c;--c:#0a3a1a;background:#03140a">
+    <img class="art" src="img/loki.png" style="--pos:50% 85%;opacity:.95">
+    <svg class="ov draw" viewBox="0 0 100 150" preserveAspectRatio="none" id="threads"></svg>
+    <div class="cap top" style="font-size:1.35vh">Loki, antes vilão, agora mantém todos vivos.<span class="film">🎬 série Loki, 2ª temporada · 2023</span></div>
+  </div>
+  <div class="panel" style="grid-area:d;--c:#062b14">
+    <div class="stars" style="--bg:radial-gradient(circle at 50% 50%,#1b6b3a,#020a05 70%)"></div>
+    <div class="earth l" style="width:44%;aspect-ratio:1;left:2%;top:12%"></div>
+    <div class="earth r" style="width:44%;aspect-ratio:1;right:2%;top:24%;--h:70deg;--g:#7f68"></div>
+    <div class="glow flash" style="width:18%;height:30%;left:41%;top:30%;background:#dfffd0;z-index:2"></div>
+    <div class="cap bot">Incursão: dois universos colidem. Ambos podem morrer.<span class="film">🎬 Doutor Estranho no Multiverso da Loucura · 2022</span></div>
+  </div>
+</section>
+
+<section class="page" data-n="7" data-era="2024–2025 · FASE 5 E 6" style="grid-template:'a' 1fr 'b' 1fr 'c' 1fr/1fr">
+  <div class="panel" style="grid-area:a;--c:#1d4fbf;background:#1d4fbf">
+    <div class="split" style="gap:.5vh">
+      <div><img class="art" src="img/sam-wilson.jpg" style="--pos:50% 40%"></div>
+      <div style="flex:.15;background:#111"></div>
+      <div><img class="art" src="img/yelena.png" style="--pos:50% 25%"></div>
+      <div><img class="art" src="img/bucky.jpg" style="--pos:50% 20%"></div>
+    </div>
+    <div class="tint" style="opacity:.25"></div>
+    <div class="sfx" style="left:34%;top:30%;font-size:5vh">VS</div>
+    <div class="cap bot">Mundo 1: duas equipes disputam o nome Vingadores.<span class="film">🎬 Capitão América: Admirável Mundo Novo e Thunderbolts* · 2025</span></div>
+  </div>
+  <div class="panel" style="grid-area:b;--c:#14b8c4;background:linear-gradient(#7ff0f6,#14b8c4)">
+    <svg class="ov" viewBox="0 0 100 40" preserveAspectRatio="none" style="opacity:.35"><path d="M0 40V22h6V12h3v10h6V6l4-3 4 3v16h7V16h3v-5h3v5h3v24ZM50 40V18l5-6 5 6v4h8V8l3-5 3 5v14h7V14h4v8h7v18Z" fill="#05616a"/><ellipse cx="72" cy="6" rx="10" ry="2" fill="none" stroke="#05616a"/></svg>
+    <div class="split" style="padding:3% 3% 3% 3%;gap:.5vh;z-index:2">
+      <div><img class="art" src="img/senhor-fantastico.png"></div>
+      <div><img class="art" src="img/mulher-invisivel.png"></div>
+      <div style="flex:.7;display:flex;align-items:center;justify-content:center"><div style="width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff,#fff6 30%,#7ff0f600 70%);box-shadow:0 0 4vh 2vh #fff8" class="flash" title="Franklin"></div><div class="title" style="position:absolute;bottom:22%;font-size:1.8vh;color:#05616a">Franklin</div></div>
+      <div><img class="art" src="img/tocha-humana.png"></div>
+      <div><img class="art" src="img/coisa.png"></div>
+    </div>
+    <div class="cap bot" style="font-size:1.4vh">Mundo 2: uma família com poderes. E um bebê poderoso demais.<span class="film">🎬 Quarteto Fantástico: Primeiros Passos · 2025</span></div>
+  </div>
+  <div class="panel" style="grid-area:c;--c:#f2c200;background:#f2c200">
+    <div class="split" style="gap:.5vh">
+      <div><img class="art" src="img/professor-x.png"></div>
+      <div><img class="art" src="img/magneto.jpg" style="--pos:50% 25%"></div>
+      <div><img class="art" src="img/ciclope.png"></div>
+    </div>
+    <div class="tint" style="opacity:.25"></div>
+    <div class="cap top">Mundo 3: os X-Men, mutantes nascidos com poderes.<span class="film">🎬 X-Men (2000 a 2019, outro estúdio) · Deadpool & Wolverine · 2024</span></div>
+  </div>
+</section>
+
+<section class="page" data-n="8" data-era="DEZEMBRO DE 2026 · O PRÓXIMO FILME" style="grid-template:'a b' .8fr 'c c' 2.2fr/1.2fr 1fr">
+  <div class="panel" style="grid-area:a;--c:#04140a">
+    <div class="stars" style="--bg:#020805"></div>
+    <div class="earth" style="width:30%;aspect-ratio:1;left:6%;top:30%;animation:toR 8s ease-in forwards"></div>
+    <div class="earth" style="width:30%;aspect-ratio:1;left:36%;top:8%;--h:160deg;--g:#4fe8"></div>
+    <div class="earth" style="width:30%;aspect-ratio:1;left:64%;top:40%;--h:280deg;--g:#fe48;animation:toL 8s ease-in forwards"></div>
+    <div class="cap bot">Agora os três mundos vão colidir.<span class="film">🎬 Vingadores: Doomsday · dez 2026</span></div>
+  </div>
+  <div class="panel" style="grid-area:b;--c:#0c2a14;background:#000">
+    <img class="art" src="img/doutor-destino.png" style="--pos:50% 14%;filter:grayscale(.6) contrast(1.4) brightness(.8)">
+    <div class="tint" style="opacity:.5"></div>
+    <div class="cap bot" style="font-size:1.4vh">E um homem acredita que só ele pode decidir o fim.<span class="film">🎬 Vingadores: Doomsday · dez 2026</span></div>
+  </div>
+  <div class="panel" style="grid-area:c;--c:#0b3d1c;background:#000">
+    <div class="stars" style="--bg:radial-gradient(circle at 50% 30%,#0f4a22,#000 75%)"></div>
+    <div class="earth" style="width:22%;aspect-ratio:1;left:6%;top:5%;opacity:.9"></div>
+    <div class="earth" style="width:22%;aspect-ratio:1;left:39%;top:2%;--h:160deg;opacity:.9"></div>
+    <div class="earth" style="width:22%;aspect-ratio:1;left:72%;top:6%;--h:280deg;opacity:.9"></div>
+    <img class="art" src="img/doutor-destino.png" style="top:22%;height:78%;width:70%;left:15%;object-fit:contain;object-position:50% 100%;z-index:2;--dy:8%;filter:drop-shadow(0 0 3vh #2f8a)">
+    <div class="cap topr" style="top:34%;font-size:2vh">Victor von Doom. Doutor Destino.<span class="film">🎬 Vingadores: Doomsday · estreia em dezembro de 2026</span></div>
+    <div class="foot">Agora você está pronto.</div>
+  </div>
+</section>
+
+<section class="page guide" data-n="" data-era="GUIA RÁPIDO">
+  <div class="panel" style="--c:#16161d">
+    <h2>O que assistir, em ordem</h2>
+    <p class="sub">Não precisa ver tudo. Os essenciais para chegar em Doomsday estão nesta lista.</p>
+    <ol><li><b>2008</b><span>Homem de Ferro<small>Tony vira o Homem de Ferro · pág. 1</small></span></li><li><b>2008</b><span>O Incrível Hulk<small>Bruce Banner · pág. 2</small></span></li><li><b>2011</b><span>Thor<small>o deus do trovão e seu irmão Loki · pág. 2</small></span></li><li><b>2011</b><span>Capitão América: O Primeiro Vingador<small>Steve, 1945, congelado · pág. 2</small></span></li><li><b>2012</b><span>Os Vingadores<small>Loki invade Nova York · pág. 2</small></span></li><li><b>2014</b><span>Guardiões da Galáxia<small>primeiro olhar no Thanos e nas Joias · pág. 4</small></span></li><li><b>2015</b><span>Vingadores: Era de Ultron<small>a destruição pesa · pág. 3</small></span></li><li><b>2016</b><span>Capitão América: Guerra Civil<small>Tony × Steve · pág. 3</small></span></li><li><b>2018</b><span>Vingadores: Guerra Infinita<small>o estalo · pág. 4</small></span></li><li><b>2019</b><span>Vingadores: Ultimato<small>a volta e o adeus de Tony · pág. 5</small></span></li><li><b>2021</b><span>Loki (série)<small>o multiverso começa · pág. 6</small></span></li><li><b>2021</b><span>Homem-Aranha: Sem Volta para Casa<small>três Homens-Aranha · pág. 6</small></span></li><li><b>2022</b><span>Doutor Estranho no Multiverso da Loucura<small>incursões · pág. 6</small></span></li><li><b>2024</b><span>Deadpool & Wolverine<small>ponte com os X-Men da Fox · pág. 7</small></span></li><li><b>2025</b><span>Thunderbolts* · Capitão América: Admirável Mundo Novo<small>as duas equipes · pág. 7</small></span></li><li><b>2025</b><span>Quarteto Fantástico: Primeiros Passos<small>a família e o bebê Franklin · pág. 7</small></span></li><li class="next"><b>2026</b><span>Vingadores: Doomsday<small>Doutor Destino · pág. 8 · o filme que tudo isso prepara</small></span></li></ol>
+  </div>
+</section>
+
+</div>
+<aside id="side"></aside>
+<div id="hud"><button id="prev">←</button><span id="pos"></span><button id="next">→</button><button id="auto">▶ auto</button><button id="fs">⛶</button></div>
+
+<script>
+const $=(s,r=document)=>[...r.querySelectorAll(s)];
+const pages=$('.page');let p=0,i=0,timer=null;
+
+$('svg.city').forEach(s=>{let x=0,h='';while(x<100){const w=3+Math.random()*6,ht=10+Math.random()*28;h+=`<rect x="${x}" y="${40-ht}" width="${w}" height="${ht}" fill="#140800"/>`;for(let wy=40-ht+2;wy<38;wy+=3)if(Math.random()<.4)h+=`<rect x="${x+1}" y="${wy}" width="1" height="1" fill="#ffcf6a"/>`;x+=w+.4}s.innerHTML=h});
+
+$('.ring').forEach(r=>{const im=r.dataset.imgs.split(',');im.forEach((f,k)=>{const a=k/im.length*2*Math.PI-Math.PI/2;r.insertAdjacentHTML('beforeend',`<img class="fig" src="img/${f}" style="width:13%;height:24%;left:${43.5+38*Math.cos(a)}%;top:${35+33*Math.sin(a)}%;bottom:auto;border-radius:1vh;object-position:50% 20%">`)})});
+
+$('.charge').forEach(c=>{const im=c.dataset.imgs.split(','),l=c.classList.contains('l');im.forEach((f,k)=>c.insertAdjacentHTML('beforeend',`<img class="fig" src="img/${f}" style="width:44%;height:${70-k*10}%;${l?'left':'right'}:${k*26}%;bottom:${k*8}%;z-index:${5-k};transform:rotate(${l?-6:6}deg);object-position:50% 20%">`))});
+
+const gemC=['#ff3b3b','#ffb31a','#ffe24a','#2fe06b','#3aa0ff','#b44bff'];
+$('.gems').forEach(g=>{const mini=g.classList.contains('mini');gemC.forEach((c,k)=>{const a=k/6*2*Math.PI,x=mini?k*16+2:50+28*Math.cos(a)-7,y=mini?30:45+28*Math.sin(a)-7;g.insertAdjacentHTML('beforeend',`<div class="glow gem" style="width:${mini?14:16}%;aspect-ratio:1;left:${x}%;top:${y}%;background:radial-gradient(circle,#fff 0 15%,${c} 40%,transparent 70%);filter:blur(.2vh);animation-delay:${k*.3}s;animation-duration:3s"></div>`)})});
+
+$('.particles').forEach(pt=>{let h='';for(let k=0;k<160;k++){h+=`<div class="p" style="left:${Math.random()*100}%;top:${10+Math.random()*60}%;--x:${10+Math.random()*30}vh;--y:${-5-Math.random()*20}vh;animation-delay:${1.2+Math.random()*2}s;background:${['#a87b4f','#6b4a2a','#c9a27a'][k%3]}"></div>`}pt.outerHTML=`<div style="position:absolute;inset:0;z-index:4;pointer-events:none">${h}</div>`});
+
+$('.portals').forEach(pr=>{const im=pr.dataset.imgs.split(','),pos=[[8,8],[56,4],[32,30],[4,52],[60,48],[34,62]];im.forEach((f,k)=>pr.insertAdjacentHTML('beforeend',`<div style="position:absolute;left:${pos[k][0]}%;top:${pos[k][1]}%;width:34%;aspect-ratio:1;border-radius:50%;border:.5vh dotted #ffb020;box-shadow:0 0 1.5vh #ff9a00,inset 0 0 1.5vh #ff9a00;overflow:hidden;animation:spin ${6+k}s linear infinite"><img src="img/${f}" style="width:100%;height:100%;object-fit:cover;object-position:50% 20%;animation:spin ${6+k}s linear infinite reverse"></div>`))});
+
+(()=>{const s=document.getElementById('branches');let h=`<line x1="0" y1="25" x2="40" y2="25" stroke="#bfffcf" stroke-width="1.5"/>`;for(let k=0;k<60;k++){const y=1+Math.random()*48,c=['#7dff9a','#3cff6a','#d6ffe0','#9cf'][k%4];h+=`<path d="M40 25 C ${70+Math.random()*30} 25, ${90+Math.random()*30} ${y}, 200 ${y}" fill="none" stroke="${c}" stroke-width="${.2+Math.random()*.6}" style="animation-delay:${.3+Math.random()*1.2}s;filter:drop-shadow(0 0 1px ${c})"/>`}s.innerHTML=h})();
+(()=>{const s=document.getElementById('threads');let h='';for(let k=0;k<26;k++){const x=Math.random()*100,c=['#7dff9a','#d6ffe0','#ffd56a'][k%3];h+=`<path d="M50 105 Q ${(x+50)/2} ${40+Math.random()*30} ${x} 0" fill="none" stroke="${c}" stroke-width=".7" style="animation-delay:${Math.random()}s;filter:drop-shadow(0 0 2px ${c})"/>`}s.innerHTML=h})();
+
+const NOTES=[{"t": "Como ler esta HQ", "intro": "Uma volta rápida por 18 anos de filmes da Marvel, do primeiro (2008) ao próximo (dezembro de 2026).", "items": ["Cada página é uma época. A aba vermelha no topo mostra os anos.", "As caixas amarelas contam a história. A faixa preta logo abaixo diz em qual filme ou série aquilo acontece.", "Aqui, deste lado, aparece o contexto de cada quadro: quem é quem, por que importa e o que ligar com o resto.", "No final há uma lista do que assistir, em ordem."], "extra": ""}, {"t": "Homem de Ferro (2008)", "intro": "Em 2008 a Marvel Studios lançou seu primeiro filme. Ninguém imaginava que ele seria o capítulo 1 de uma história contada em mais de 30 filmes e séries.", "items": ["Tony Stark é dono da Stark Industries, que fabrica armas para o exército americano. Brilhante e arrogante, vai ao Afeganistão mostrar um míssil novo e é atacado com as armas que ele mesmo vendeu.", "Ferido no peito, é mantido vivo por um ímã ligado a uma pequena bateria, o reator arc. Os sequestradores mandam ele construir um míssil. Em segredo, ele constrói uma armadura e foge.", "De volta para casa, Tony para de fabricar armas, aperfeiçoa a armadura e vira herói. No fim, diz para a imprensa: \"Eu sou o Homem de Ferro.\" Revelar a identidade secreta era algo que quase nenhum herói fazia."], "extra": "Cena pós-créditos: Nick Fury aparece na casa de Tony e fala da \"Iniciativa Vingadores\". Foi a primeira pista de que os filmes estavam todos ligados."}, {"t": "Os heróis e a equipe (2008 a 2012)", "intro": "Cada herói ganhou o seu próprio filme. Depois, todos se encontraram em um só, algo que nunca tinha sido feito no cinema.", "items": ["Capitão América: O Primeiro Vingador (2011). Steve Rogers é um rapaz franzino que recebe o soro do supersoldado na Segunda Guerra. Enfrenta a Hidra, uma organização nazista, e cai com um avião no gelo do Ártico. Acorda quase 70 anos depois, nos dias de hoje.", "Thor (2011). Príncipe de Asgard, o reino dos deuses nórdicos. Por ser arrogante, o pai Odin o expulsa para a Terra sem poderes. Aqui aprende humildade e recupera o martelo Mjolnir. Seu irmão adotivo é Loki, o deus da trapaça.", "O Incrível Hulk (2008). Bruce Banner é um cientista que, depois de um acidente com radiação gama, vira um gigante verde quando fica com raiva. Nos filmes seguintes o ator muda, mas é o mesmo personagem.", "Os Vingadores (2012). Loki rouba o Tesseract, um cubo de energia infinita, e abre um portal sobre Nova York para um exército alienígena. Nick Fury, chefe da agência S.H.I.E.L.D., reúne os heróis. Junto vêm a Viúva Negra (Natasha Romanoff), espiã russa que virou agente, e o Gavião Arqueiro (Clint Barton), o arqueiro que nunca erra."], "extra": "Guarde isso: o Tesseract é, na verdade, uma das Joias do Infinito. Ele volta na página 4."}, {"t": "A racha (2015 e 2016)", "intro": "Depois de salvar o mundo, os Vingadores começam a ser cobrados pelo estrago que deixam para trás.", "items": ["Vingadores: Era de Ultron (2015). Tony cria Ultron, uma inteligência artificial para proteger a Terra. Ultron conclui que o problema é a humanidade. A batalha final destrói Sokóvia, um pequeno país europeu. Aqui aparecem Wanda (a Feiticeira Escarlate) e o Visão.", "Capitão América: Guerra Civil (2016). Os governos criam o Tratado de Sokóvia: os heróis passam a obedecer à ONU. Tony, culpado por Ultron, assina. Steve se recusa, porque acha que governos também erram e usam pessoas.", "O estopim é Bucky Barnes, melhor amigo de Steve desde a infância. Capturado na guerra, virou o Soldado Invernal, um assassino com a mente controlada. Steve o protege; Tony descobre que Bucky matou seus pais. A equipe se divide. O Homem-Aranha e o Pantera Negra estreiam neste filme."], "extra": "Depois disso, Steve e parte do grupo viram fugitivos. Os Vingadores deixam de existir como equipe, justamente quando a maior ameaça está chegando."}, {"t": "Thanos (2018)", "intro": "Desde 2011, vários filmes esconderam uma peça do quebra-cabeça. Em Vingadores: Guerra Infinita, todas se encaixam.", "items": ["As seis Joias do Infinito: Espaço (azul, o Tesseract), Mente (amarela, no cetro de Loki e depois na testa do Visão), Realidade (vermelha), Poder (roxa, em Guardiões da Galáxia), Tempo (verde, com o Doutor Estranho) e Alma (laranja, escondida no planeta Vormir).", "Thanos é um titã que viu o próprio planeta morrer por falta de recursos. Ele concluiu que o universo só sobrevive se metade de tudo desaparecer. Não se vê como vilão: acha que está salvando todos. Aparecia em cenas curtas desde 2012.", "Com as seis Joias na Manopla do Infinito, basta um estalar de dedos.", "Os heróis perdem. Metade de toda a vida do universo vira pó, incluindo Homem-Aranha, Bucky, Falcão, Pantera Negra e Doutor Estranho. O filme termina assim, sem final feliz."], "extra": "Nos cinemas, o público saiu em silêncio. Foi preciso esperar um ano pela continuação."}, {"t": "O preço (2019)", "intro": "Vingadores: Ultimato fecha a história que começou em 2008: a chamada Saga do Infinito.", "items": ["Cinco anos depois do estalo, o mundo está de luto. Os sobreviventes descobrem que o reino quântico permite viajar no tempo e voltam a cenas de filmes antigos (Nova York em 2012, Asgard, Vormir) para pegar as Joias antes de Thanos.", "O Hulk usa as Joias e traz de volta todos que viraram pó. Na batalha final, portais se abrem e todos os heróis chegam juntos. É uma das cenas mais comemoradas nos cinemas.", "Tony pega as Joias de Thanos, estala os dedos e apaga Thanos e o exército dele. O poder é demais para um humano, e ele morre. O fabricante de armas do primeiro filme termina dando a vida pelo universo. A Viúva Negra também se sacrifica, em Vormir, para conseguir a Joia da Alma.", "Steve devolve as Joias ao lugar de cada uma no tempo e decide ficar no passado, vivendo a vida que perdeu com Peggy Carter, seu amor de 1945. Volta idoso e entrega o escudo a Sam Wilson, o Falcão. Na série Falcão e o Soldado Invernal (2021), Sam aceita ser o novo Capitão América."], "extra": "Fim de uma era: Tony, Steve e Natasha, o centro de tudo até aqui, saem de cena."}, {"t": "O multiverso (2021 a 2023)", "intro": "Depois de Ultimato, a Marvel começa uma nova história, com uma pergunta: e se existir mais de um universo?", "items": ["Na série Loki (2021) aparece a AVT, uma organização que poda linhas do tempo para que só exista uma. Quando ela falha, a linha do tempo se divide em infinitas. Isso é o multiverso.", "Homem-Aranha: Sem Volta para Casa (2021). Um feitiço do Doutor Estranho dá errado e abre portas para outros universos. Chegam os Homens-Aranha dos filmes antigos, de 2002 e de 2012, com os mesmos atores. Os três lutam juntos.", "No final da 2ª temporada de Loki (2023), ele aceita ficar sozinho, para sempre, no fim do tempo, segurando todas as linhas para que nenhum universo morra. O vilão de 2012 vira o guardião de tudo.", "Doutor Estranho no Multiverso da Loucura (2022) explica a incursão: quando dois universos se tocam, os dois são destruídos. Este é o grande perigo da nova saga."], "extra": ""}, {"t": "Três mundos (2024 e 2025)", "intro": "Hoje existem três \"mundos\" principais, cada um com seus próprios heróis. Eles ainda não se encontraram.", "items": ["Mundo 1, o principal. Sam Wilson é o novo Capitão América (Admirável Mundo Novo, 2025). Em Thunderbolts* (2025), um grupo de anti-heróis, com Yelena Belova (irmã adotiva da Viúva Negra) e Bucky, acaba apresentado ao público como os \"Novos Vingadores\". Agora há duas equipes querendo o mesmo nome.", "Mundo 2. Quarteto Fantástico: Primeiros Passos (2025) se passa em outra Terra, com visual retrô dos anos 60. Reed Richards estica o corpo, Sue Storm fica invisível e cria campos de força, Johnny Storm vira fogo e Ben Grimm, o Coisa, é feito de pedra. O filho de Reed e Sue, Franklin, nasce com poderes capazes de mudar a realidade.", "Mundo 3. Os X-Men dos filmes de outro estúdio (Fox), de 2000 a 2019: mutantes, pessoas que já nascem com poderes. Professor X lê mentes e quer paz com os humanos; Magneto controla metal e acha que mutantes devem se defender; Ciclope solta rajadas pelos olhos. Deadpool & Wolverine (2024) mostrou que esse universo existe ao lado do da Marvel."], "extra": "Vários atores desses filmes antigos dos X-Men voltam em Doomsday."}, {"t": "Destino (dezembro de 2026)", "intro": "Vingadores: Doomsday é o próximo grande encontro, e o motivo de toda esta apresentação.", "items": ["As incursões chegaram ao limite. Os três mundos estão em rota de colisão.", "Victor von Doom é um gênio da ciência e da magia, governante de um pequeno país europeu, a Latvéria. Usa máscara de metal e armadura. Nos quadrinhos, é o maior inimigo do Quarteto Fantástico.", "Destino acredita que só ele pode salvar a realidade, e que para isso tem o direito de decidir quem vive. É o grande vilão desta saga, como Thanos foi da anterior. Curiosidade: ele é interpretado por Robert Downey Jr., o mesmo ator que fez o Homem de Ferro."], "extra": "Depois dele vem Vingadores: Guerras Secretas (2027), que deve fechar esta segunda saga."}, {"t": "Dicas para assistir", "intro": "A ordem de lançamento é a mais fácil de seguir: é a da lista ao lado.", "items": ["Quase tudo está no Disney+, incluindo as séries e os filmes antigos dos X-Men.", "Fique para as cenas pós-créditos. São elas que ligam um filme ao próximo.", "Pouco tempo? O essencial: Homem de Ferro, Os Vingadores, Guerra Civil, Guerra Infinita, Ultimato, Sem Volta para Casa e Quarteto Fantástico.", "O resto aprofunda cada personagem, mas dá para entender a história principal sem ele."], "extra": "Agora você está pronta. 🍿"}];
+let shownPage=-1;
+function renderSide(){const n=NOTES[p],sd=document.getElementById('side');if(!n)return;if(shownPage!==p){shownPage=p;sd.innerHTML=`<h1>${n.t}</h1><div class="intro">${n.intro}</div>`+n.items.map((t,k)=>`<div class="it"><b>${k+1}</b><span>${t}</span></div>`).join('')+(n.extra?`<div class="extra">${n.extra}</div>`:'')}
+const its=$('.it',sd),np=panels().length,whole=np===1&&n.items.length>1;its.forEach((el,k)=>{const on=whole?i>=1:k<i;el.classList.toggle('on',on);el.classList.toggle('cur',whole?on:k===i-1)});const ex=sd.querySelector('.extra');if(ex)ex.classList.toggle('on',i>=np)}
+function stepTime(){const n=NOTES[p];const np=panels().length;let txt='';if(np===1)txt=n.items.join(' ')+n.intro;else{txt=n.items[i-1]||'';if(i===1)txt+=n.intro}if(i>=np)txt+=n.extra||'';return 2500+txt.length*50}
+async function playVideo(){document.body.classList.add('video');p=0;i=1;render();await new Promise(r=>setTimeout(r,2500));while(true){await new Promise(r=>setTimeout(r,stepTime()));if(p===pages.length-1&&i>=panels().length)break;next();}await new Promise(r=>setTimeout(r,4000));window.__done=true}
+function panels(){return $('.panel',pages[p])}
+function render(){$('.guide li').forEach((l,k)=>l.style.transitionDelay=(k*.12)+'s');pages.forEach((pg,k)=>{pg.classList.toggle('on',k===p);pg.classList.toggle('off',k<p)});panels().forEach((el,k)=>el.classList.toggle('on',k<i));renderSide();document.getElementById('pos').textContent=p===0?'capa':p===pages.length-1?'guia':`página ${p} de ${pages.length-2}`}
+function next(){const n=panels().length;if(i<n){i++}else if(p<pages.length-1){p++;i=1}else{stopAuto();return}render()}
+function prev(){if(i>1){i--}else if(p>0){p--;i=panels().length}render()}
+function stopAuto(){clearInterval(timer);timer=null;document.getElementById('auto').textContent='▶ auto'}
+function toggleAuto(){if(timer)return stopAuto();timer=setInterval(next,4500);document.getElementById('auto').textContent='❚❚ pausa';next()}
+document.addEventListener('keydown',e=>{if(['ArrowRight',' ','Enter','PageDown'].includes(e.key)){e.preventDefault();next()}if(['ArrowLeft','PageUp'].includes(e.key))prev();if(e.key==='a')toggleAuto();if(e.key==='f')fs()});
+function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+document.getElementById('stage').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();e.clientX<r.left+r.width*.25?prev():next()});
+document.getElementById('next').onclick=next;document.getElementById('prev').onclick=prev;document.getElementById('auto').onclick=toggleAuto;document.getElementById('fs').onclick=fs;
+const h=parseInt(location.hash.slice(1));if(h>=0&&h<pages.length){p=h;i=panels().length}else i=1;render();if(location.search.includes('video'))playVideo();
+</script>
+</body>
+</html>
